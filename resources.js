@@ -1,72 +1,59 @@
-// Add your own entries to this array. Use unique filenames and backticks for multiline content.
+// TeachHub: starter resources for Danish Ahmad Khan. These are sample learning materials, not an official AKTU syllabus.
 const resources = [
-{type:'note',subject:'C Programming',title:'Introduction to C',description:'Program structure, variables and data types.',filename:'introduction-to-c.txt',content:`C is a compiled, general-purpose programming language.
-
-A C program commonly begins execution in main().
-#include <stdio.h> provides declarations for standard input/output functions.
-
-Common types: int (integers), float and double (floating-point), char (characters).
-
-Example:
-int age = 20;
-printf("%d", age);
-
-Practice: Declare two integer variables and print their sum.`},
-{type:'note',subject:'Python',title:'Python fundamentals',description:'Variables, conditions, loops and functions.',filename:'python-fundamentals.txt',content:`Python uses indentation to define blocks.
-
-Variables: count = 5
-Conditions: if count > 0:
-    print(count)
-
-Loops: for i in range(5):
-    print(i)
-
-Functions:
-def square(n):
-    return n * n
-
-Practice: Write a function that returns the larger of two numbers.`},
-{type:'note',subject:'DBMS',title:'Relational database basics',description:'Tables, keys and introductory SQL.',filename:'dbms-basics.txt',content:`A relational database stores data in tables made of rows and columns.
-A primary key uniquely identifies each row.
-A foreign key references a key in another table.
-
-SQL examples:
-SELECT * FROM students;
-SELECT name FROM students WHERE marks >= 60;
-
-Practice: Design a table for courses with a unique course ID.`},
-{type:'lab',subject:'C Programming',title:'Factorial of a number',description:'Use a loop to compute factorial for integers 0–20.',filename:'factorial.c',content:`#include <stdio.h>
-int main(void) {
-    int n;
-    unsigned long long result = 1;
-    printf("Enter an integer from 0 to 20: ");
-    if (scanf("%d", &n) != 1 || n < 0 || n > 20) {
-        puts("Invalid input");
-        return 1;
-    }
-    for (int i = 2; i <= n; i++) result *= i;
-    printf("Factorial = %llu\\n", result);
-    return 0;
-}`},
-{type:'lab',subject:'Python',title:'Check prime number',description:'Practice conditional statements and iteration.',filename:'prime.py',content:`from math import isqrt
-
-def is_prime(n):
-    if n < 2:
-        return False
-    return all(n % i != 0 for i in range(2, isqrt(n) + 1))
-
-try:
-    n = int(input("Enter an integer: "))
-    print("Prime" if is_prime(n) else "Not prime")
-except ValueError:
-    print("Invalid integer")`},
-{type:'lab',subject:'DBMS',title:'Create and query a student table',description:'Practice CREATE, INSERT and SELECT statements.',filename:'students.sql',content:`CREATE TABLE students (
-    id INTEGER PRIMARY KEY,
-    name VARCHAR(100) NOT NULL,
-    marks INTEGER
-);
-INSERT INTO students VALUES (1, 'Asha', 85);
-INSERT INTO students VALUES (2, 'Ravi', 72);
-SELECT * FROM students;
-SELECT name, marks FROM students WHERE marks >= 75;`}
+  {
+    "type": "note",
+    "subject": "Operating System (BCS401)",
+    "title": "Introduction to Operating Systems",
+    "description": "Starter notes: OS functions and system calls.",
+    "filename": "os-introduction.txt",
+    "content": "An operating system (OS) manages hardware resources and provides services to application programs.\n\nCore responsibilities:\n• Process and CPU management\n• Memory management\n• File and storage management\n• Device I/O management\n• Protection and access control\n\nA system call lets a user program request a service from the operating system kernel. Examples in Unix-like systems include open(), read(), write(), and fork().\n\nPractice: Distinguish between user mode and kernel mode. Explain why operating systems use both.\n"
+  },
+  {
+    "type": "note",
+    "subject": "Operating System (BCS401)",
+    "title": "CPU Scheduling",
+    "description": "Starter notes: FCFS, SJF, priority and round robin.",
+    "filename": "cpu-scheduling.txt",
+    "content": "CPU scheduling decides which ready process should execute next.\n\nFCFS: Run processes in order of arrival.\nSJF: Choose the ready process with the shortest estimated CPU burst.\nPriority: Choose based on priority; aging can reduce starvation.\nRound Robin: Give each ready process a fixed time quantum.\n\nTurnaround time = completion time − arrival time.\nWaiting time = turnaround time − total CPU burst time (for exercises without I/O).\nResponse time = first start time − arrival time.\n\nPractice: For three processes arriving together with CPU bursts 5, 3 and 2, draw an FCFS Gantt chart and compute waiting times.\n"
+  },
+  {
+    "type": "note",
+    "subject": "Operating System (BCS401)",
+    "title": "Memory Management",
+    "description": "Starter notes: paging and virtual memory.",
+    "filename": "memory-management.txt",
+    "content": "Paging divides a process's virtual address space into fixed-size pages and physical memory into frames. A page table maps virtual pages to physical frames.\n\nVirtual memory allows processes to use a virtual address space that can exceed available physical memory. Accessing a nonresident page can cause a page fault.\n\nPage replacement policies include FIFO, LRU and Optimal (a theoretical benchmark).\n\nPractice: Simulate FIFO with three initially empty frames for the reference string 1, 2, 3, 1, 4, 2.\n"
+  },
+  {
+    "type": "lab",
+    "subject": "Operating System Lab (BCS451)",
+    "title": "FCFS CPU Scheduling",
+    "description": "Sample C program: all processes arrive at time zero, in input order.",
+    "filename": "fcfs.c",
+    "content": "#include <stdio.h>\n\nint main(void) {\n    int n, burst[100];\n    long long wait = 0, total_wait = 0, total_turn = 0;\n    printf(\"Number of processes (1-100): \");\n    if (scanf(\"%d\", &n) != 1 || n < 1 || n > 100) return 1;\n    for (int i = 0; i < n; i++) {\n        printf(\"Burst time for P%d: \", i + 1);\n        if (scanf(\"%d\", &burst[i]) != 1 || burst[i] <= 0) return 1;\n    }\n    printf(\"Process\\tBurst\\tWaiting\\tTurnaround\\n\");\n    for (int i = 0; i < n; i++) {\n        long long turn = wait + burst[i];\n        printf(\"P%d\\t%d\\t%lld\\t%lld\\n\", i + 1, burst[i], wait, turn);\n        total_wait += wait;\n        total_turn += turn;\n        wait = turn;\n    }\n    printf(\"Average waiting: %.2f\\n\", (double)total_wait / n);\n    printf(\"Average turnaround: %.2f\\n\", (double)total_turn / n);\n    return 0;\n}\n"
+  },
+  {
+    "type": "lab",
+    "subject": "Operating System Lab (BCS451)",
+    "title": "Linux Commands Practice",
+    "description": "Sample shell script: basic file and directory inspection.",
+    "filename": "linux-practice.sh",
+    "content": "#!/bin/sh\n# Run in a practice directory on a Linux system.\nprintf \"Current directory:\\n\"\npwd\nprintf \"\\nFiles and permissions:\\n\"\nls -la\nprintf \"\\nCurrent user:\\n\"\nwhoami\nprintf \"\\nDate and time:\\n\"\ndate\nprintf \"\\nSystem information:\\n\"\nuname -a\n"
+  },
+  {
+    "type": "note",
+    "subject": "Entrepreneurship Development (BOE084)",
+    "title": "Introduction to Entrepreneurship",
+    "description": "Starter notes: entrepreneurship, innovation and opportunity.",
+    "filename": "entrepreneurship-introduction.txt",
+    "content": "Entrepreneurship involves identifying an opportunity, organizing resources and creating value under uncertainty.\n\nKey areas:\n• Opportunity recognition and problem definition\n• Innovation and value proposition\n• Market research and customer validation\n• Resource planning and risk management\n• Business models and sustainable operations\n\nPractice: Identify a problem faced by students on campus. Describe the target customers and propose a solution.\n"
+  },
+  {
+    "type": "note",
+    "subject": "Entrepreneurship Development (BOE084)",
+    "title": "Business Plan and Feasibility",
+    "description": "Starter notes: planning and assessing a venture.",
+    "filename": "business-plan.txt",
+    "content": "A business plan explains what a venture will offer, whom it will serve, how it will operate and how it intends to sustain itself.\n\nTypical components:\n1. Executive summary\n2. Problem and proposed solution\n3. Market analysis and target customers\n4. Product or service description\n5. Marketing and operations plan\n6. Financial assumptions and risks\n\nFeasibility analysis examines market demand, technical capability, operational requirements and financial viability.\n\nPractice: Draft a one-page business plan for a campus service.\n"
+  }
 ];
